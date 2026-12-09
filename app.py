@@ -88,8 +88,8 @@ def login_view():
     if go:
         try:
             rec, err = core.sign_in(store, name, number, password)
-        except Exception:
-            rec, err = None, "Could not reach the database. Try again in a moment."
+        except Exception as e:
+            rec, err = None, f"Could not reach the database: {type(e).__name__}: {str(e)[:300]}"
         if err:
             st.error(err)
             return
